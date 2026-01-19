@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumah Roti Borcell - Roti Segar Setiap Hari</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #5D4037;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background: #4E342E;
+            color: white;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo-container {
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FFF;
+            text-decoration: none;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+        }
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            display: block;
+            transition: background 0.3s;
+            font-size: 15px;
+        }
+
+        .nav-menu li a:hover {
+            background: #6D4C41;
+        }
+
+        /* Slideshow Hero */
+        .slideshow-container {
+            position: relative;
+            max-width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 500px;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(93, 64, 55, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .slide-overlay h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .slide-overlay p {
+            font-size: 22px;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .btn-hero {
+            background: #D84315;
+            color: white;
+            padding: 12px 35px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .btn-hero:hover {
+            background: #BF360C;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 20px;
+            background: #FFF;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-content h2 {
+            font-size: 36px;
+            color: #5D4037;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .about-content .btn-primary {
+            background: #5D4037;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .about-content .btn-primary:hover {
+            background: #4E342E;
+        }
+
+        /* Tagline Section */
+        .tagline-section {
+            background: #F5F5F5;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .tagline-section h3 {
+            font-size: 32px;
+            color: #5D4037;
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            color: #5D4037;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .section-header .underline {
+            width: 80px;
+            height: 3px;
+            background: #D84315;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .category-filter button {
+            padding: 10px 18px;
+            border: 1px solid #ccc;
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            letter-spacing: 1px;
+            border-radius: 5px;
+        }
+
+        .category-filter button.active {
+            background: #6D4C41;
+            color: white;
+            border-color: #6D4C41;
+        }
+
+        .product-item {
+            background: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h4 {
+            font-size: 20px;
+            color: #5D4037;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 18px;
+            color: #D84315;
+            font-weight: bold;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 20px;
+            background: #F5F5F5;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+            background: linear-gradient(135deg, #D7CCC8 0%, #BCAAA4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-item {
+            background: #F5F5F5;
+            padding: 30px;
+            border-left: 4px solid #D84315;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+
+        .testimonial-item p {
+            font-size: 16px;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #5D4037;
+            font-style: normal;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: #5D4037;
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .contact-item h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #FFD54F;
+        }
+
+        .contact-item p {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: #FFD54F;
+        }
+
+        /* Footer */
+        footer {
+            background: #4E342E;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            bottom: 30px;
+            left: 30px;
+            background-color: #5D4037;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 24px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: #4E342E;
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .slideshow-container {
+                height: 350px;
+            }
+
+            .slide {
+                height: 350px;
+            }
+
+            .slide-overlay h1 {
+                font-size: 32px;
+            }
+
+            .slide-overlay p {
+                font-size: 16px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        📞 083181682715 | 📧 info@rumarotiborcell.com | Buka: Senin-Sabtu 06.00-20.00
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <a href="#" class="logo"> 
+                    <img src="img/Logo_Web.jpg" alt="Rumah Roti Borcell"></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Tentang Kami</a></li>
+                <li><a href="#products">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#testimony">Testimony</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Slideshow Hero Section -->
+    <div class="slideshow-container" id="home">
+        <div class="slide active">
+            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #D7CCC8 0%, #BCAAA4 100%); display: flex; align-items: center; justify-content: center; font-size: 120px;">
+                <img src="img/Rumah_Roti_Borcell.png">
+            </div>
+            <div class="slide-overlay">
+                <h1>Selamat Datang di Rumah Roti Borcell</h1>
+                <p>Pilih menu apa hari ini?</p>
+                <a href="#products" class="btn-hero">Lihat Menu</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #FFE0B2 0%, #FFCC80 100%); display: flex; align-items: center; justify-content: center; font-size: 120px;">
+                <img src="img/Borcell.png">
+            </div>
+            <div class="slide-overlay">
+                <h1>Roti Fresh Setiap Hari</h1>
+                <p>Dibuat dengan bahan berkualitas premium</p>
+                <a href="#products" class="btn-hero">Lihat Menu</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #BCAAA4 0%, #A1887F 100%); display: flex; align-items: center; justify-content: center; font-size: 120px;">
+                <img src="img/Crosan_Pisang.jpg">
+            </div>
+            <div class="slide-overlay">
+                <h1>Harga Terjangkau, Kualitas Terjamin</h1>
+                <p>Cocok untuk semua kalangan</p>
+                <a href="#products" class="btn-hero">Lihat Menu</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <div style="width: 100%; height: 400px; background: linear-gradient(135deg, #D7CCC8 0%, #BCAAA4 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 120px;">
+                   <img src="img/Rumah_Roti_Borcell.png"> 
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>Selamat Datang di Rumah Roti Borcell</h2>
+                <p>Rumah Roti Borcell adalah UMKM roti rumahan yang berkomitmen menghadirkan roti berkualitas tinggi dengan harga terjangkau untuk keluarga Indonesia.</p>
+                <p>Setiap roti kami dibuat fresh setiap hari menggunakan bahan-bahan pilihan terbaik tanpa bahan pengawet berbahaya. Dari roti manis yang lembut hingga roti asin yang gurih, semua dibuat dengan penuh perhatian untuk memberikan pengalaman terbaik bagi pelanggan kami.</p>
+                <p>Dengan pengalaman dalam industri bakery rumahan, kami terus berinovasi untuk menghadirkan varian roti yang sesuai dengan selera masyarakat Indonesia, mulai dari anak-anak hingga orang dewasa.</p>
+                <a href="#products" class="btn-primary">Pesan Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tagline Section -->
+    <section class="tagline-section">
+        <h3>"Apapun Kebutuhannya, Rumah Roti Borcell Solusinya"</h3>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="section-header">
+            <h2>Menu Spesial</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="category-filter">
+            <button class="active" data-filter="all">SEMUA</button>
+            <button data-filter="cake">CAKE</button>
+            <button data-filter="roti-sobek">ROTI SOBEK</button>
+            <button data-filter="roti-tawar">ROTI TAWAR</button>
+            <button data-filter="kue-bolu-gulung">BOLU GULUNG</button>
+            <button data-filter="donat">DONAT</button>
+            <button data-filter="roti-slice">ROTI SLICE</button>
+            <button data-filter="kue-mini">KUE MINI</button>
+            <button data-filter="croisant">CROISANT</button>
+        </div>
+        <div class="products-grid">
+            <div class="product-item" data-category="roti-slice">   
+                <div class="product-image">
+                    <img src="img/Roti_Slice_Coklat.jpg" alt="Roti Slice Cokelat">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Slice Coklat</h4>
+                    <p>Roti lembut dengan topping cokelat premium yang melimpah. Sempurna untuk sarapan atau camilan sore hari.</p>
+                    <div class="product-price">Rp 40.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-slice">
+                <div class="product-image">
+                    <img src="img/Roti_Slice_Coklat_Keju.jpg" alt="Roti Slice Cokelat Keju">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Slice Coklat Keju</h4>
+                    <p>Roti empuk dengan taburan coklat keju berkualitas yang gurih dan lezat. Favorit anak-anak!</p>
+                    <div class="product-price">Rp 45.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-slice">
+                <div class="product-image">
+                    <img src="img/Roti_Boolen.jpg" alt="Roti Boolen">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Boolen</h4>
+                    <p>Roti dengan isian pisang Ambon manis dan aroma khas, lembut di luar dan nikmat di dalam.</p>
+                    <div class="product-price">Rp 5.500</div>
+                </div>
+                </div>
+            <div class="product-item" data-category="kue-bolu-gulung">
+                <div class="product-image">
+                    <img src="img/Cokelate_Roll_Lumer.jpg" alt="Kue Bolu Coklat Lumer">
+                </div>
+                <div class="product-info">
+                    <h4>Kue Bolu Coklat</h4>
+                    <p>Bolu lembut dengan isian coklat lumer yang meleleh di mulut.</p>
+                    <div class="product-price">Rp 55.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="kue-bolu-gulung">
+                <div class="product-image">
+                    <img src="img/Cokelate_Roll.jpg" alt="Kue Bolu Coklat">
+                </div>
+                <div class="product-info">
+                    <h4>Kue Bolu Coklat</h4>
+                    <p>Bolu klasik dengan rasa coklat yang seimbang dan tekstur empuk.</p>
+                    <div class="product-price">Rp 50.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="kue-bolu-gulung">
+                <div class="product-image">
+                    <img src="img/Chess_Roll.jpg" alt="Kue Bolu Keju">
+                </div>
+                <div class="product-info">
+                    <h4>Kue Bolu Keju</h4>
+                    <p>Bolu lembut dengan taburan keju gurih, cocok untuk camilan keluarga.</p>
+                    <div class="product-price">Rp 60.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-sobek">
+                <div class="product-image">
+                    <img src="img/Roti_Sobek_Ambon.jpg" alt="Roti Ambon">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Sobek Ambon</h4>
+                    <p>Roti sobek lembut dengan rasa Ambon yang harum dan gurih.</p>
+                    <div class="product-price">Rp 25.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-sobek">
+                <div class="product-image">
+                    <img src="img/Roti_Sobek_Cokelat.jpg" alt="Roti Sobek Cokelat">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Sobek Coklat</h4>
+                    <p>Roti sobek dengan isian coklat manis yang melimpah dan lembut.</p>
+                    <div class="product-price">Rp 27.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-sobek">
+                <div class="product-image">
+                    <img src="img/Roti_Sobek_Keju.jpg" alt="Roti SObek Keju">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Sobek Keju</h4>
+                    <p>Roti dengan keju asli yang Kaya vitamin dan antioksidan.</p>
+                    <div class="product-price">Rp 28.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-sobek">
+                <div class="product-image">
+                    <img src="img/Roti_Sobek_Nutella.jpg" alt="Roti Sobek Nutella">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Sobek Nutella</h4>
+                    <p>Roti sobek premium dengan isian Nutella asli, favorit anak muda. Rasa premium yang memanjakan lidah.</p>
+                    <div class="product-price">Rp 26.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-sobek">
+                <div class="product-image">
+                    <img src="img/Roti_Sobek_Ori.jpg" alt="Roti Sobek Ori">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Sobek Ori</h4>
+                    <p>Roti sobek original tanpa topping, lembut dan cocok untuk semua sajian.</p>
+                    <div class="product-price">Rp 20.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-sobek">
+                <div class="product-image">
+                    <img src="img/Roti_Sobek_Pandan.jpg" alt="Roti Sobek Pandan">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Sobek Pandan</h4>
+                    <p>Roti sobek pandan harum dengan rasa manis alami dan warna menarik.</p>
+                    <div class="product-price">Rp 23.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="cake">
+                <div class="product-image">
+                    <img src="img/Bolu_Gula_Aren.jpg" alt="Kue Bolu Gula Aren">
+                </div>
+                <div class="product-info">
+                    <h4>Kue Bolu Gula Aren</h4>
+                    <p>Bolu lembut dengan aroma gula aren khas yang manis dan legit.</p>
+                    <div class="product-price">Rp 35.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="cake">
+                <div class="product-image">
+                    <img src="img/Banana_Cake.jpg" alt="Kue Pisang">
+                </div>
+                <div class="product-info">
+                    <h4>Kue Pisang</h4>
+                    <p>Cake pisang lembut dengan rasa alami dan tekstur moist.</p>
+                    <div class="product-price">Rp 40.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="cake">
+                <div class="product-image">
+                    <img src="img/Brownies_Keju.jpg" alt="Kue Keju">
+                </div>
+                <div class="product-info">
+                    <h4>Kue Keju</h4>
+                    <p>Brownies coklat padat dengan topping keju gurih dan lumer.</p>
+                    <div class="product-price">Rp 55.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="kue-mini">
+                <div class="product-image">
+                    <img src="img/Cup_Cake.jpg" alt="Cup Cake">
+                </div>
+                <div class="product-info">
+                    <h4>Cup Cake</h4>
+                    <p>Cup cake mini lembut dengan rasa manis pas, cocok untuk acara kecil.</p>
+                    <div class="product-price">Rp 15.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="kue-mini">
+                <div class="product-image">
+                    <img src="img/Bento_Cake.jpg" alt="Bento Cake">
+                </div>
+                <div class="product-info">
+                    <h4>Bento Cake</h4>
+                    <p>Cake mini lucu dengan rasa premium, cocok untuk hadiah dan kejutan.</p>
+                    <div class="product-price">Rp 35.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="kue-mini">
+                <div class="product-image">
+                    <img src="img/Ban_Cake.jpg" alt="Bento Cake">
+                </div>
+                <div class="product-info">
+                    <h4>Bento Cake</h4>
+                    <p>Cake mini lucu dengan rasa premium, cocok untuk hadiah dan kejutan..</p>
+                    <div class="product-price">Rp 37.000</div>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-image">
+                    <img src="img/Almond_Coco.jpg" alt="Kue Almond">
+                </div>
+                <div class="product-info">
+                    <h4>Rori Almond</h4>
+                    <p>Roti lembut dengan isian almond. Rasa premium yang memanjakan lidah.</p>
+                    <div class="product-price">Rp 15.000</div>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-image">
+                    <img src="img/Egg_Roll.jpg" alt="Roti Isi Telur ">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Isi Telur</h4>
+                    <p>Roti lembut dilapisi telur yang tinggi protein</p>
+                    <div class="product-price">Rp 10.000</div>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-image">
+                    <img src="img/Roti_5_Rasa.jpg" alt="Roti 5 Rasa">
+                </div>
+                <div class="product-info">
+                    <h4>Roti 5 Rasa</h4>
+                    <p>Roti lembut dengan 5 isian rasa coklat, keju, vanila, tiramisu dan bluberry.</p>
+                    <div class="product-price">Rp 25.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="croisant">
+                <div class="product-image">
+                    <img src="img/Crosan_Cokelat.jpg" alt="Crosan Coklat">
+                </div>
+                <div class="product-info">
+                    <h4>Croisant Coklat</h4>
+                    <p>Croissant renyah berlapis dengan isian coklat manis.</p>
+                    <div class="product-price">Rp 21.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="croisant">
+                <div class="product-image">
+                    <img src="img/Crosan_Keju.jpg" alt="Crosan Keju">
+                </div>
+                <div class="product-info">
+                    <h4>Croisant Keju</h4>
+                    <p>Croissant renyah berlapis dengan isian keju yang melipah.</p>
+                    <div class="product-price">Rp 25.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="croisant">
+                <div class="product-image">
+                    <img src="img/Crosan_Pisang.jpg" alt="Crosan Pisang">
+                </div>
+                <div class="product-info">
+                    <h4>Croisant Pisang</h4>
+                    <p>Croissant renyah berlapis dengan isian pisang manis.</p>
+                    <div class="product-price">Rp 20.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="croisant">
+                <div class="product-image">
+                    <img src="img/Crosan_Pisang_Cokelat.jpg" alt="Crosan Pisang Coklat">
+                </div>
+                <div class="product-info">
+                    <h4>Croisant Pisang Coklat</h4>
+                    <p>Croissant renyah berlapis dengan paduan isi coklat pisang yang lembut .</p>
+                    <div class="product-price">Rp 28.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="croisant">
+                <div class="product-image">
+                    <img src="img/Crosan_Pisang_Keju.jpg" alt="Crosan Pisang Keju">
+                </div>
+                <div class="product-info">
+                    <h4>Croisant Pisang Keju</h4>
+                    <p>Croissant renyah berlapis dengan isian pisang dan keju yang melimpah.</p>
+                    <div class="product-price">Rp 27.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="croisant">
+                <div class="product-image">
+                    <img src="img/Kue_Slice_Keju.jpg" alt="Kue Slice Keju">
+                </div>
+                <div class="product-info">
+                    <h4>Bolu Gulung Keju Panggang</h4>
+                    <p>Roti lembut dengan toping keju yang cranchi</p>
+                    <div class="product-price">Rp 30.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="donat">
+                <div class="product-image">
+                    <img src="img/Donat_Toping.jpg" alt="Baby Donat">
+                </div>
+                <div class="product-info">
+                    <h4>Baby Donat</h4>
+                    <p>Donat mini dengan berbagai varian rasa cocok untuk makanan anak anak</p>
+                    <div class="product-price">Rp 40.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="donat">
+                <div class="product-image">
+                    <img src="img/Donat_Meses.jpg" alt="Donat Messes">
+                </div>
+                <div class="product-info">
+                    <h4>Donat Messes</h4>
+                    <p>Donat lembut dengan toping mesess cocok utuk dimakan bersama</p>
+                    <div class="product-price">Rp 45.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="donat">
+                <div class="product-image">
+                    <img src="img/Donat.jpg" alt="Donat All Varians">
+                </div>
+                <div class="product-info">
+                    <h4>Donat Coklat</h4>
+                    <p>Donat dengan toping coklat. Rasa premium yang memanjakan lidah.</p>
+                    <div class="product-price">Rp 50.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-tawar">
+                <div class="product-image">
+                    <img src="img/Roti_Tawar_Cokelat.jpg" alt="Roti Tawar Coklat">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Tawar Coklat</h4>
+                    <p>Roti tawar rasa coklat. Cocok untuk bekal.</p>
+                    <div class="product-price">Rp 23.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-tawar">
+                <div class="product-image">
+                    <img src="img/Roti_Tawar_Gandum.jpg" alt="Roti Tawar Gandum">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Tawar Gandum</h4>
+                    <p>Roti tawar gandum.</p>
+                    <div class="product-price">Rp 25.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-tawar">
+                <div class="product-image">
+                    <img src="img/Roti_Tawar_Pandan.jpg" alt="Roti Tawar Pandan">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Tawar Pandan</h4>
+                    <p>Roti tawar rasa pandan.</p>
+                    <div class="product-price">Rp 20.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-tawar">
+                <div class="product-image">
+                    <img src="img/Roti_Tawar_Susu.jpg" alt="Roti Tawar Susu">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Tawar Susu</h4>
+                    <p>Roti tawar susu. cocok untuk anak anak.</p>
+                    <div class="product-price">Rp 24.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-tawar">
+                <div class="product-image">
+                    <img src="img/Tawar_Rainbow.jpg" alt="Roti Tawar Rainbow">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Tawar Rainbow</h4>
+                    <p>Roti tawar rainbow dengan berbagai rasa. </p>
+                    <div class="product-price">Rp 27.000</div>
+                </div>
+            </div>
+            <div class="product-item" data-category="roti-tawar">
+                <div class="product-image">
+                    <img src="img/Roti_Tawar_Ori.jpg" alt="Roti Tawar Ori">
+                </div>
+                <div class="product-info">
+                    <h4>Roti Tawar Original</h4>
+                    <p>Roti tawar original cocok untukpembuatan roti panggang.</p>
+                    <div class="product-price">Rp 18.000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header">
+            <h2>Gallery</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="img/Galery_1.jpg">
+            </div>
+            <div class="gallery-item">
+                <img src="img/Galery_2.jpg">
+            </div>
+            <div class="gallery-item">
+                <img src="img/Galery_3.jpg">
+            </div>
+            <div class="gallery-item">
+                <img src="img/Galery_4.jpg">
+            </div>
+            <div class="gallery-item">
+                <img src="img/Galery_5.jpg">
+            </div>
+            <div class="gallery-item">
+                <img src="img/Galery_6.jpg">
+            </div>
+            <div class="gallery-item">
+                <img src="img/Galery_7.jpg">
+            </div>
+            <div class="gallery-item">
+                <img src="img/Galery_8.jpg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimony">
+        <div class="section-header">
+            <h2>Testimoni Pelanggan</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonial-item">
+                <p>"Roti isinya enak banget, anak-anak saya suka sekali! Setiap pagi pasti beli roti manis buat sarapan. Harganya juga terjangkau untuk kantong mahasiswa seperti saya. Pelayanannya ramah dan cepat."</p>
+                <div class="testimonial-author">- Ibu Siti, Mahasiswi & Ibu Rumah Tangga</div>
+            </div>
+            <div class="testimonial-item">
+                <p>"Saya langganan roti tawar gandum untuk diet sehat. Teksturnya lembut dan tidak keras. Cocok banget buat sandwich sarapan sebelum kuliah. Kualitasnya konsisten dan fresh setiap hari. Recommended!"</p>
+                <div class="testimonial-author">- Andi, Mahasiswa</div>
+            </div>
+            <div class="testimonial-item">
+                <p>"Roti sobek ambon jadi favorit keluarga. Enak dimakan kapan saja, mengenyangkan pula. Pelayanannya juga ramah dan pengiriman cepat! Pokoknya sudah jadi langganan tetap keluarga kami."</p>
+                <div class="testimonial-author">- Pak Budi, Karyawan Swasta</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-item">
+                <h4>Telepon</h4>
+                <p>083181682715</p>
+            </div>
+            <div class="contact-item">
+                <h4>Email & Social Media</h4>
+                <p>info@rumarotiborcell.com<br>
+                <a href="#">@rumarotiborcell</a></p>
+            </div>
+            <div class="contact-item">
+                <h4>Lokasi</h4>
+                <p>Jl. Khatib Sulaiman<br>
+                Situjuah Batua, Kec Situjuah Limo Nagari,Kab Lima Puluh Kota, Sumatera Barat </p>
+            </div>
+            <div class="contact-item">
+                <h4>Jam Operasional</h4>
+                <p>Senin - Sabtu: 06.00 - 20.00<br>
+                Minggu: 07.00 - 18.00</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>All Rights Reserved. © 2025 Rumah Roti Borcell</p>
+        <p style="font-size: 15px; margin-top: 5px; color: #ccc;">Website ini dibuat untuk keperluan tugas kuliah Kewirausahaan 2</p>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/6283181682715" class="whatsapp-float" target="_blank">
+        <span style="line-height: 60px;">💬</span>
+    </a>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top">↑</a>
+
+    <script>
+        // Slideshow functionality
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        
+        function showSlides() {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slideIndex++;
+            if (slideIndex > slides.length) {
+                slideIndex = 1;
+            }
+            slides[slideIndex - 1].classList.add('active');
+            setTimeout(showSlides, 4000); // Change slide every 4 seconds
+        }
+        
+        showSlides();
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+                // Filter kategori produk
+        const filterButtons = document.querySelectorAll('.category-filter button');
+        const products = document.querySelectorAll('.product-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // aktifkan tombol
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+
+                products.forEach(product => {
+                    const category = product.getAttribute('data-category');
+
+                    if (filter === 'all' || category === filter) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
